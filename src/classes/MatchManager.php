@@ -112,4 +112,42 @@ class MatchManager {
 
         return $row ? $this->creerMatch($row) : null;
     }
+
+    /**
+     * Les matchs filtrés pour la page "Matchs".
+     * Chaque filtre est optionnel : s'il est vide, on ne l'ajoute pas à la requête.
+     * @return FootballMatch[]
+     */
+    public function getMatchs(?string $date, ?int $idCompetition, string $recherche): array {
+        // "1 = 1" est toujours vrai : ça permet d'ajouter chaque filtre avec "AND ..."
+        $sql = self::SELECT . " WHERE 1 = 1";
+        $params = [];
+
+        if ($date !== null) {
+            $sql .= " AND DATE(m.date_heure) = :date";
+            $params['date'] = $date;
+        }
+
+        if ($idCompetition !== null) {
+            $sql .= " AND m.id_competition = :competition";
+            $params['competition'] = $idCompetition;
+        }
+
+        if ($recherche !== '') {
+            $sql .= " AND (dom.nom LIKE :recherche_dom OR ext.nom LIKE :recherche_ext)";
+            $params['recherche_dom'] = '%' . $recherche . '%';
+            $params['recherche_ext'] = '%' . $recherche . '%';
+        }
+
+        $sql .= " GROUP BY m.id ORDER BY c.nom, m.date_heure";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+
+        $matchs = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $matchs[] = $this->creerMatch($row);
+        }
+        return $matchs;
+    }
 }

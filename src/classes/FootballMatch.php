@@ -49,6 +49,9 @@ class FootballMatch {
     public function aDesAvis(): bool {
         return $this->nbAvis > 0;
     }
+    public function getHeure(): string {
+        return date('H:i', strtotime($this->dateHeure));
+    }
 
     /** "3 – 1", ou "vs" si le match n'est pas encore joué */
     public function getScore(): string {
