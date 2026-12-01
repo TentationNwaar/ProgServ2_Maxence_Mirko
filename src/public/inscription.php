@@ -19,20 +19,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Le "required" du HTML ne suffit pas : on revérifie tout côté serveur
     if ($username === '' || $email === '' || $motDePasse === '' || $confirmation === '') {
-        $erreur = 'Remplis tous les champs.';
+        $erreur = $t['erreur_champs_vides'];
     } elseif (mb_strlen($username) > 50) {
-        $erreur = 'Le nom d\'utilisateur fait 50 caractères maximum.';
+        $erreur = $t['erreur_username_long'];
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreur = 'Cet e-mail n\'est pas valide.';
+        $erreur = $t['erreur_email_invalide'];
     } elseif (strlen($motDePasse) < 8) {
-        $erreur = 'Le mot de passe doit faire au moins 8 caractères.';
+        $erreur = $t['erreur_mdp_court'];
     } elseif ($motDePasse !== $confirmation) {
-        $erreur = 'Les deux mots de passe ne sont pas identiques.';
+        $erreur = $t['erreur_mdp_differents'];
     } else {
         $utilisateurManager = new UtilisateurManager();
 
         if ($utilisateurManager->existe($username, $email)) {
-            $erreur = 'Ce nom d\'utilisateur ou cet e-mail est déjà pris.';
+            $erreur = $t['erreur_deja_pris'];
         } else {
             // On ne stocke jamais le mot de passe en clair
             $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
@@ -44,35 +44,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$titre = 'Créer un compte – Fulltimed';
+$titre = $t['inscription_titre'] . ' – Fulltimed';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="auth">
-    <h1>Créer un compte</h1>
-    <p class="muted">Rejoins la communauté et commence ton carnet de matchs.</p>
+    <h1><?= e($t['inscription_titre']) ?></h1>
+    <p class="muted"><?= e($t['inscription_intro']) ?></p>
 
     <?php if ($erreur): ?>
         <p class="message erreur"><?= e($erreur) ?></p>
     <?php endif; ?>
 
     <form method="post" class="formulaire">
-        <label for="username">Nom d'utilisateur</label>
+        <label for="username"><?= e($t['inscription_username']) ?></label>
         <input type="text" id="username" name="username" value="<?= e($username) ?>" maxlength="50" required autofocus>
 
-        <label for="email">E-mail</label>
+        <label for="email"><?= e($t['commun_email']) ?></label>
         <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
 
-        <label for="mot_de_passe">Mot de passe (8 caractères min.)</label>
+        <label for="mot_de_passe"><?= e($t['inscription_mdp_min']) ?></label>
         <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="8" required>
 
-        <label for="confirmation">Confirmer le mot de passe</label>
+        <label for="confirmation"><?= e($t['inscription_confirmation']) ?></label>
         <input type="password" id="confirmation" name="confirmation" minlength="8" required>
 
-        <button type="submit" class="btn btn-primary">Créer mon compte</button>
+        <button type="submit" class="btn btn-primary"><?= e($t['inscription_bouton']) ?></button>
     </form>
 
-    <p class="muted centre">Déjà inscrit ? <a href="connexion.php" class="lien">Connecte-toi</a></p>
+    <p class="muted centre"><?= e($t['inscription_deja_inscrit']) ?> <a href="connexion.php" class="lien"><?= e($t['commun_connecte_toi']) ?></a></p>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

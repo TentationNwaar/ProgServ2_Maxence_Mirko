@@ -62,27 +62,11 @@ class FootballMatch {
     }
 
     /** "Dimanche 4 octobre 2026 · 21:00" */
-    public function getDateLongue(): string {
-        $jours = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
-        $mois  = [
-            '',
-            'janvier',
-            'février',
-            'mars',
-            'avril',
-            'mai',
-            'juin',
-            'juillet',
-            'août',
-            'septembre',
-            'octobre',
-            'novembre',
-            'décembre'
-        ];
-        $t = strtotime($this->dateHeure);
+    public function getDateLongue(array $jours, array $mois): string {
+        $timestamp = strtotime($this->dateHeure);
 
-        return ucfirst($jours[date('w', $t)]) . ' ' . date('j', $t) . ' '
-            . $mois[date('n', $t)] . ' ' . date('Y', $t) . ' · ' . date('H:i', $t);
+        return $jours[date('w', $timestamp)] . ' ' . date('j', $timestamp) . ' '
+            . $mois[date('n', $timestamp)] . ' ' . date('Y', $timestamp) . ' · ' . date('H:i', $timestamp);
     }
 
     /** "04.10 · 21:00" */
