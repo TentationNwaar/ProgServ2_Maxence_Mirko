@@ -428,3 +428,120 @@ h2,
 	color: var(--accent);
 	font-weight: 700;
 }
+
+/* ---------- Page Matchs ---------- */
+.section-titre h1 {
+	font-size: 44px;
+	margin-bottom: 6px;
+}
+
+/* Les 7 jours */
+.jours {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 10px;
+}
+
+.jour {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 12px 0;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+}
+
+.jour span {
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.jour strong {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 24px;
+}
+
+.jour:hover {
+	border-color: var(--accent);
+}
+
+.jour.active {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--on-accent);
+}
+
+.jour.active span {
+	color: var(--on-accent);
+}
+
+/* Un bloc par compétition */
+.groupe {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.groupe h2 {
+	font-size: 22px;
+	margin-bottom: 4px;
+}
+
+.groupe h2 span {
+	font-family: "DM Sans", sans-serif;
+	font-size: 12px;
+	font-weight: 400;
+	text-transform: none;
+}
+
+/* Une ligne = un match : heure | affiche | note */
+.ligne-match {
+	display: grid;
+	grid-template-columns: 110px 1fr 110px;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 20px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+
+.ligne-match:hover {
+	border-color: var(--accent);
+}
+
+.ligne-match .muted {
+	font-size: 12px;
+}
+
+.ligne-match .score {
+	font-size: 24px;
+	padding: 4px 12px;
+	background: var(--surface2);
+	border-radius: 8px;
+}
+
+.ligne-match .dom {
+	text-align: right;
+}
+
+.ligne-match .note {
+	text-align: right;
+}
+
+@media (max-width: 900px) {
+	.jours {
+		gap: 4px;
+	}
+
+	.ligne-match {
+		grid-template-columns: 1fr;
+		text-align: center;
+	}
+
+	.ligne-match .note {
+		text-align: center;
+	}
+}
