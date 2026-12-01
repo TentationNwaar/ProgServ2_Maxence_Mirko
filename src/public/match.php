@@ -11,9 +11,9 @@ $match = $id ? $matchManager->getById($id) : null;
 
 if (!$match) {
     http_response_code(404);
-    $titre = 'Match introuvable – Fulltimed';
+    $titre = $t['match_introuvable_titre'] . ' – Fulltimed';
     require __DIR__ . '/../includes/header.php';
-    echo '<main class="page"><p>Ce match n\'existe pas. <a href="index.php">Retour à l\'accueil</a></p></main>';
+    echo '<main class="page"><p>' . e($t['match_introuvable']) . ' <a href="index.php">' . e($t['match_retour_accueil']) . '</a></p></main>';
     require __DIR__ . '/../includes/footer.php';
     exit;
 }
@@ -27,9 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $user && $match->estJoue()) {
     $commentaire = trim($_POST['commentaire'] ?? '');
 
     if ($note === false || $note === null) {
-        $erreur = 'Choisis une note entre 0 et 5.';
+        $erreur = $t['erreur_note'];
     } elseif (mb_strlen($commentaire) > 2000) {
-        $erreur = 'Ton commentaire est trop long (2000 caractères max).';
+        $erreur = $t['erreur_commentaire_long'];
     } else {
         $avisManager->create($user['id'], $match->getId(), $note, $commentaire !== '' ? $commentaire : null);
 
@@ -48,7 +48,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="page page-colonne">
-    <a href="matchs.php" class="muted">← Retour aux matchs</a>
+    <a href="matchs.php" class="muted"><?= e($t['match_retour_matchs']) ?></a>
 
     <!-- En-tête du match -->
     <section class="hero hero-match">
@@ -61,11 +61,11 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <p class="muted">
-            <?= e($match->getDateLongue()) ?> · <?= $match->estJoue() ? 'Terminé' : 'À venir' ?>
+            <?= e($match->getDateLongue($t['jours'], $t['mois'])) ?> · <?= $match->estJoue() ? e($t['commun_termine']) : e($t['commun_a_venir']) ?>
         </p>
 
         <?php if ($match->aDesAvis()): ?>
-            <p class="note note-grande">★ <?= e($match->getMoyenne()) ?> / 5 · <?= e($match->getNbAvis()) ?> avis</p>
+            <p class="note note-grande">★ <?= e($match->getMoyenne()) ?> / 5 · <?= e($match->getNbAvis()) ?> <?= e($t['commun_avis']) ?></p>
         <?php endif; ?>
 
         <?php if ($match->getDescription()): ?>
@@ -75,14 +75,14 @@ require __DIR__ . '/../includes/header.php';
 
     <!-- Formulaire d'avis -->
     <section class="bloc">
-        <h2>Ton avis</h2>
+        <h2><?= e($t['match_ton_avis']) ?></h2>
 
         <?php if (!$match->estJoue()): ?>
-            <p class="muted">Ce match n'a pas encore été joué. Tu pourras le noter après le coup de sifflet final.</p>
+            <p class="muted"><?= e($t['match_pas_joue']) ?></p>
 
         <?php elseif (!$user): ?>
             <p class="muted">
-                <a href="connexion.php" class="lien">Connecte-toi</a> pour noter et commenter ce match.
+                <a href="connexion.php" class="lien"><?= e($t['commun_connecte_toi']) ?></a> <?= e($t['match_pour_noter']) ?>
             </p>
 
         <?php else: ?>
@@ -91,29 +91,29 @@ require __DIR__ . '/../includes/header.php';
             <?php endif; ?>
 
             <form method="post" class="form-avis">
-                <label for="note">Note</label>
+                <label for="note"><?= e($t['match_note']) ?></label>
                 <select name="note" id="note" required>
-                    <option value="">Choisir…</option>
+                    <option value=""><?= e($t['match_choisir']) ?></option>
                     <?php for ($i = 5; $i >= 0; $i--): ?>
                         <option value="<?= e($i) ?>"><?= e($i) ?> / 5</option>
                     <?php endfor; ?>
                 </select>
 
-                <label for="commentaire">Commentaire (facultatif)</label>
+                <label for="commentaire"><?= e($t['match_commentaire']) ?></label>
                 <textarea name="commentaire" id="commentaire" rows="4" maxlength="2000"
-                    placeholder="Qu'as-tu pensé du match ?"></textarea>
+                    placeholder="<?= e($t['match_placeholder']) ?>"></textarea>
 
-                <button type="submit" class="btn btn-primary">Publier mon avis</button>
+                <button type="submit" class="btn btn-primary"><?= e($t['match_publier']) ?></button>
             </form>
         <?php endif; ?>
     </section>
 
     <!-- Avis de la communauté -->
     <section class="bloc">
-        <h2>Avis de la communauté (<?= e(count($avis)) ?>)</h2>
+        <h2><?= e($t['match_avis_communaute']) ?> (<?= e(count($avis)) ?>)</h2>
 
         <?php if (empty($avis)): ?>
-            <p class="muted">Aucun avis pour l'instant.</p>
+            <p class="muted"><?= e($t['match_aucun_avis']) ?></p>
         <?php else: ?>
             <ul class="liste-avis">
                 <?php foreach ($avis as $a): ?>
