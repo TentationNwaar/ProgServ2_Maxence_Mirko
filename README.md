@@ -457,3 +457,33 @@ et relu le tout avec Claude.
 Le 04.11.2026, nous avons demandé à Claude d'analyser le dépôt pour lister ce
 qui était fait et ce qui manquait. Nous nous sommes servis de cette liste pour
 répartir le travail.
+
+### Sécurité
+
+Le 17.11.2026, Maxence a demandé à Claude de contrôler la protection de
+l'application contre les injections SQL et les attaques XSS. L'IA a listé les
+requêtes sans `prepare` et les affichages non protégés, expliqué le rôle de
+`prepare` et de `htmlspecialchars`, et proposé des tests. À la demande de
+Maxence après en avoir saisi manuellement une dizaine, l'IA a ajouté elle-même les appels restants à `e()`. Les autres
+modifications ont été écrites par nous.
+
+### Gestion multilingue
+
+Le 01.12.2026, Maxence a demandé à Claude de vérifier la traduction FR/EN sur
+toutes les pages. L'IA a constaté que `connexion.php` n'était pas encore
+traduite et, à la demande de Maxence, elle a remplacé les textes de cette page
+par les clés déjà présentes dans les fichiers de langue. Elle a aussi testé les
+pages dans les deux langues en local et expliqué le fonctionnement de la
+traduction.
+
+### Relecture et correction de bugs
+
+Le 02.12.2026, Maxence a demandé à Claude de contrôler les modifications
+apportées au code depuis le 30.11.2026. En les relisant, l'IA a trouvé deux
+bugs et les a corrigés à la demande de Maxence :
+
+- Le fichier `utilisateurManager.php` ne portait pas exactement le nom de la
+  classe `UtilisateurManager`. L'inscription et la connexion ne pouvaient pas
+  fonctionner sur un serveur Linux. Le fichier a été renommé.
+- Le style des boutons FR/EN se trouvait dans le bloc CSS réservé aux petits
+  écrans. Il a été sorti de ce bloc.
