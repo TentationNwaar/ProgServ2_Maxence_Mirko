@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motDePasse = $_POST['mot_de_passe'] ?? '';
 
     if ($email === '' || $motDePasse === '') {
-        $erreur = 'Remplis tous les champs.';
+        $erreur = $t['erreur_champs_vides'];
     } else {
         $utilisateurManager = new UtilisateurManager();
         $utilisateur = $utilisateurManager->getByEmail($email);
@@ -33,21 +33,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: index.php');
             exit;
         } else {
-            $erreur = 'E-mail ou mot de passe incorrect.';
+            $erreur = $t['erreur_identifiants'];
         }
     }
 }
 
-$titre = 'Connexion – Fulltimed';
+$titre = $t['connexion_titre'] . ' – Fulltimed';
 require __DIR__ . '/../includes/header.php';
 ?>
 
 <main class="auth">
-    <h1>Connexion</h1>
-    <p class="muted">Content de te revoir ! Connecte-toi pour noter tes matchs et retrouver ta liste.</p>
+    <h1><?= e($t['connexion_titre']) ?></h1>
+    <p class="muted"><?= e($t['connexion_intro']) ?></p>
 
     <?php if (isset($_GET['inscrit'])): ?>
-        <p class="message succes">Ton compte est créé, tu peux te connecter.</p>
+        <p class="message succes"><?= e($t['connexion_compte_cree']) ?></p>
     <?php endif; ?>
 
     <?php if ($erreur): ?>
@@ -55,16 +55,16 @@ require __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <form method="post" class="formulaire">
-        <label for="email">E-mail</label>
+        <label for="email"><?= e($t['commun_email']) ?></label>
         <input type="email" id="email" name="email" value="<?= e($email) ?>" required autofocus>
 
-        <label for="mot_de_passe">Mot de passe</label>
+        <label for="mot_de_passe"><?= e($t['commun_mot_de_passe']) ?></label>
         <input type="password" id="mot_de_passe" name="mot_de_passe" required>
 
-        <button type="submit" class="btn btn-primary">Se connecter</button>
+        <button type="submit" class="btn btn-primary"><?= e($t['connexion_bouton']) ?></button>
     </form>
 
-    <p class="muted centre">Pas encore de compte ? <a href="inscription.php" class="lien">Inscris-toi</a></p>
+    <p class="muted centre"><?= e($t['connexion_pas_compte']) ?> <a href="inscription.php" class="lien"><?= e($t['connexion_inscris_toi']) ?></a></p>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
