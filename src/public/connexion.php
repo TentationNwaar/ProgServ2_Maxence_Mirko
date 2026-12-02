@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $motDePasse = $_POST['mot_de_passe'] ?? '';
 
     if ($email === '' || $motDePasse === '') {
-        $erreur = 'Remplis tous les champs.';
+        $erreur = $t['error_empty_fields'];
     } else {
         $utilisateurManager = new UtilisateurManager();
         $utilisateur = $utilisateurManager->getByEmail($email);
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: index.php');
             exit;
         } else {
-            $erreur = 'E-mail ou mot de passe incorrect.';
+            $erreur = $t['error_login'];
         }
     }
 }

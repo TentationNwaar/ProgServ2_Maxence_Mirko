@@ -106,4 +106,7 @@ return [
         'novembre',
         'décembre'
     ],
+    //erreur connexion
+    'error_empty_fields' => 'Remplis tous les champs.',
+    'error_login'        => 'E-mail ou mot de passe incorrect.',
 ];
