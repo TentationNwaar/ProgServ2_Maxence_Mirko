@@ -544,8 +544,9 @@ h2,
 	.ligne-match .note {
 		text-align: center;
 	}
+}
 
-	/* Boutons FR / EN : même look que les anciens liens */
+/* Boutons FR / EN : même look que les anciens liens */
 .langues button {
 	background: none;
 	border: none;
@@ -558,5 +559,4 @@ h2,
 .langues button.active,
 .langues button:hover {
 	color: var(--text);
-}
 }
