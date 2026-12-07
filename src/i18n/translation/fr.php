@@ -106,4 +106,10 @@ return [
         'novembre',
         'décembre'
     ],
+    // --- profil, communauté, modération ---
+    'profil_titre'       => 'Profil',
+    'profil_introuvable' => 'Utilisateur introuvable.',
+    'communaute_intro'   => 'Les avis de la communauté arrivent bientôt.',
+    'moderation_intro'   => 'Espace réservé aux administrateurs.',
+    'acces_refuse'       => 'Accès refusé.',
 ];

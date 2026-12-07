@@ -464,8 +464,8 @@ Le 17.11.2026, Maxence a demandé à Claude de contrôler la protection de
 l'application contre les injections SQL et les attaques XSS. L'IA a listé les
 requêtes sans `prepare` et les affichages non protégés, expliqué le rôle de
 `prepare` et de `htmlspecialchars`, et proposé des tests. À la demande de
-Maxence après en avoir saisi manuellement une dizaine, l'IA a ajouté elle-même les appels restants à `e()`. Les autres
-modifications ont été écrites par nous.
+Maxence après en avoir saisi manuellement une dizaine, l'IA a ajouté elle-même
+les appels restants à `e()`. Les autres modifications ont été écrites par nous.
 
 ### Gestion multilingue
 
@@ -479,11 +479,20 @@ traduction.
 ### Relecture et correction de bugs
 
 Le 02.12.2026, Maxence a demandé à Claude de contrôler les modifications
-apportées au code depuis le 30.11.2026. En les relisant, l'IA a trouvé deux
-bugs et les a corrigés à la demande de Maxence :
+apportées au code depuis le 30.11.2026. En les relisant, l'IA a trouvé deux bugs
+et les a corrigés à la demande de Maxence :
 
 - Le fichier `utilisateurManager.php` ne portait pas exactement le nom de la
   classe `UtilisateurManager`. L'inscription et la connexion ne pouvaient pas
   fonctionner sur un serveur Linux. Le fichier a été renommé.
 - Le style des boutons FR/EN se trouvait dans le bloc CSS réservé aux petits
   écrans. Il a été sorti de ce bloc.
+
+### Sessions, authentification et autorisation
+
+Le 07.12.2026, Maxence a demandé à Claude ce qu'il manquait pour la gestion des
+sessions, de l'authentification et de l'autorisation. L'IA a lu notre code et le
+support du cours, puis a proposé le code des pages `profil.php`,
+`communaute.php` et `moderation.php`, la méthode `getById` et les nouvelles
+traductions. Nous avons ajouté ce code nous-mêmes et l'avons testé. L'IA a
+ensuite relu les fichiers.

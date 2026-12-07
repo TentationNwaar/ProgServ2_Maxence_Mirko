@@ -47,7 +47,7 @@ $pageActive = $pageActive ?? '';
                 </form>
                 <?php if ($user): ?>
                     <?php if ($user['role'] === 'administrateur'): ?>
-                        <a href="admin/moderation.php"><?= e($t['nav_moderation']) ?></a>
+                        <a href="moderation.php"><?= e($t['nav_moderation']) ?></a>
                     <?php endif; ?>
                     <a href="profil.php"><?= e($user['username']) ?></a>
                     <a href="deconnexion.php"><?= e($t['nav_deconnexion']) ?></a>
