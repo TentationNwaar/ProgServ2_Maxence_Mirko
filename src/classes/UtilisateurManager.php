@@ -64,4 +64,22 @@ class UtilisateurManager {
             'hash'     => $motDePasseHash,
         ]);
     }
+    /**
+     * Cherche un utilisateur par son id (sans le mot de passe).
+     * Renvoie null s'il n'existe pas.
+     */
+    public function getById(int $id): ?array {
+        $stmt = $this->pdo->prepare("
+            SELECT id, username, bio
+            FROM utilisateur
+            WHERE id = :id
+        ");
+        $stmt->execute(['id' => $id]);
+        $utilisateur = $stmt->fetch();
+
+        if (!$utilisateur) {
+            return null;
+        }
+        return $utilisateur;
+    }
 }
