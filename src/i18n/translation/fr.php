@@ -112,4 +112,23 @@ return [
     'communaute_intro'   => 'Les avis de la communauté arrivent bientôt.',
     'moderation_intro'   => 'Espace réservé aux administrateurs.',
     'acces_refuse'       => 'Accès refusé.',
+
+    // --- match.php : listes, likes, répartition, forme ---
+    'match_ajouter_liste'  => 'Ma liste',
+    'match_dans_liste'     => 'Dans ma liste',
+    'match_favori'         => 'Favori',
+    'match_a_propos'       => 'À propos du match',
+    'match_tri_recents'    => 'Récents',
+    'match_tri_populaires' => 'Populaires',
+    'match_aimer'          => 'J\'aime',
+    'match_note_moyenne'   => 'Note moyenne',
+    'match_sur'            => 'sur',     // "sur 3 notes"
+    'match_notes'          => 'notes',
+    'match_pas_note'       => 'Pas encore de note.',
+    'match_forme'          => 'Forme des équipes',
+    'match_forme_aucune'   => 'Aucun match joué avant celui-ci.',
+    'match_forme_legende'  => '5 derniers matchs avant celui-ci, du plus ancien au plus récent.',
+    'forme_V'              => 'V',       // victoire
+    'forme_N'              => 'N',       // nul
+    'forme_D'              => 'D',       // défaite
 ];

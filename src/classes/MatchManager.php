@@ -12,6 +12,7 @@ class MatchManager {
 
     private const SELECT = "
         SELECT m.id, m.date_heure, m.description, m.score_domicile, m.score_exterieur,
+               m.id_equipe_domicile, m.id_equipe_exterieur,
                dom.nom AS equipe_dom,
                ext.nom AS equipe_ext,
                c.nom   AS competition,
@@ -98,6 +99,8 @@ class MatchManager {
             $row['moyenne'] !== null ? (float) $row['moyenne'] : null,
             (int) $row['nb_avis'],
             $row['description'] ?? null,
+            (int) $row['id_equipe_domicile'],
+            (int) $row['id_equipe_exterieur'],
         );
     }
 
@@ -149,5 +152,50 @@ class MatchManager {
             $matchs[] = $this->creerMatch($row);
         }
         return $matchs;
+    }
+    /**
+     * Les 5 derniers résultats d'une équipe AVANT une date, du plus ancien au plus récent.
+     * Renvoie par exemple ['V', 'V', 'N', 'D', 'V'] (V = victoire, N = nul, D = défaite).
+     */
+    public function getForme(int $idEquipe, string $avant): array {
+        $stmt = $this->pdo->prepare("
+            SELECT score_domicile, score_exterieur, id_equipe_domicile
+            FROM matchs
+            WHERE (id_equipe_domicile = :equipe_dom OR id_equipe_exterieur = :equipe_ext)
+              AND score_domicile IS NOT NULL
+              AND date_heure < :avant
+            ORDER BY date_heure DESC
+            LIMIT 5
+        ");
+        $stmt->execute([
+            'equipe_dom' => $idEquipe,
+            'equipe_ext' => $idEquipe,
+            'avant'      => $avant,
+        ]);
+
+        $forme = [];
+        foreach ($stmt->fetchAll() as $m) {
+            // Buts marqués et encaissés, selon que l'équipe jouait à domicile ou à l'extérieur
+            if ((int) $m['id_equipe_domicile'] === $idEquipe) {
+                $pour   = (int) $m['score_domicile'];
+                $contre = (int) $m['score_exterieur'];
+            } else {
+                $pour   = (int) $m['score_exterieur'];
+                $contre = (int) $m['score_domicile'];
+            }
+
+            if ($pour > $contre) {
+                $resultat = 'V';
+            } elseif ($pour === $contre) {
+                $resultat = 'N';
+            } else {
+                $resultat = 'D';
+            }
+
+            // La requête donne le plus récent en premier :
+            // on ajoute donc chaque résultat AU DÉBUT du tableau.
+            array_unshift($forme, $resultat);
+        }
+        return $forme;
     }
 }

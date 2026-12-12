@@ -560,3 +560,256 @@ h2,
 .langues button:hover {
 	color: var(--text);
 }
+
+/* ============================================================
+   Page d'un match
+   ============================================================ */
+.page-colonne {
+	flex-direction: column;
+	gap: 24px;
+}
+
+.hero-match {
+	flex-direction: column;
+	gap: 18px;
+	text-align: center;
+}
+.hero-match .badge {
+	align-self: center;
+}
+.hero-match .affiche {
+	width: 100%;
+	max-width: 640px;
+	font-size: 22px;
+}
+
+/* Deux colonnes : contenu à gauche, notes et forme à droite */
+.match-colonnes {
+	display: grid;
+	grid-template-columns: 1fr 340px;
+	gap: 28px;
+	align-items: start;
+}
+.match-principal,
+.match-cote {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+/* Un bloc = une carte grise */
+.bloc {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 24px 26px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+}
+.bloc h2 {
+	font-size: 22px;
+}
+.bloc-entete {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+/* Boutons "Ma liste" et "Favori" */
+.actions-match {
+	display: flex;
+	gap: 10px;
+}
+.btn-action {
+	padding: 9px 16px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	color: var(--text);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.btn-action:hover {
+	border-color: var(--muted);
+}
+.btn-action.active {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+/* Formulaire d'avis */
+.form-avis {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.form-avis label {
+	color: var(--muted);
+	font-size: 13px;
+}
+.form-avis select,
+.form-avis textarea {
+	padding: 12px 14px;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	color: var(--text);
+	font: inherit;
+}
+.form-avis select {
+	align-self: flex-start;
+}
+.form-avis select:focus,
+.form-avis textarea:focus {
+	outline: none;
+	border-color: var(--accent);
+}
+.form-avis button {
+	align-self: flex-end;
+	border: none;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* Avis de la communauté */
+.compteur {
+	padding: 2px 10px;
+	background: var(--surface2);
+	border-radius: 999px;
+	font-family: "DM Sans", sans-serif;
+	font-size: 13px;
+	vertical-align: middle;
+}
+.liste-avis {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+.avis {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 20px 22px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+}
+.avis-entete {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 13px;
+}
+.avis-auteur {
+	font-weight: 700;
+	font-size: 15px;
+}
+.avis-auteur:hover {
+	color: var(--accent);
+}
+.avis-pied {
+	padding-top: 10px;
+	border-top: 1px solid var(--border);
+	font-size: 13px;
+}
+.btn-like {
+	background: none;
+	border: none;
+	color: var(--muted);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.btn-like:hover,
+.btn-like.active {
+	color: #ff5a6e;
+}
+
+/* Note moyenne et répartition */
+.moyenne {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+.moyenne strong {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 64px;
+	line-height: 1;
+}
+.repartition li {
+	display: grid;
+	grid-template-columns: 16px 1fr 40px;
+	align-items: center;
+	gap: 12px;
+	font-size: 12px;
+	margin-bottom: 10px;
+}
+.repartition .muted {
+	text-align: right;
+}
+.barre {
+	height: 6px;
+	background: var(--surface2);
+	border-radius: 999px;
+	overflow: hidden;
+}
+.barre div {
+	height: 100%;
+	background: var(--accent);
+}
+
+/* Forme des équipes */
+.formes li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.formes .muted {
+	font-size: 12px;
+	text-align: right;
+}
+.pastilles {
+	display: flex;
+	gap: 6px;
+}
+.pastille {
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 700;
+}
+.forme-V {
+	background: #2ecc71;
+	color: var(--on-accent);
+}
+.forme-N {
+	background: var(--surface2);
+	color: var(--muted);
+}
+.forme-D {
+	background: #ff5a5a;
+	color: var(--on-accent);
+}
+.petit {
+	font-size: 12px;
+}
+
+@media (max-width: 900px) {
+	.match-colonnes {
+		grid-template-columns: 1fr;
+	}
+	.hero-match .affiche {
+		font-size: 16px;
+	}
+}
