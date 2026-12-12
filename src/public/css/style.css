@@ -1,5 +1,21 @@
 /* ============================================================
-   Fulltimed : styles de base (thème sombre, accent vert citron)
+   Fulltimed : feuille de style (thème sombre, accent vert citron)
+   ------------------------------------------------------------
+   1. Variables et base
+   2. Navbar
+   3. Boutons
+   4. Mise en page et barre latérale
+   5. Hero et affiche d'un match
+   6. Titres de section, onglets, cartes (accueil)
+   7. Connexion / inscription
+   8. Page Matchs (matchs.php)
+   9. Page d'un match (match.php)
+   10. Pied de page
+   11. Mobile
+   ============================================================ */
+
+/* ============================================================
+   1. Variables et base
    ============================================================ */
 
 /* Couleurs de la maquette, réutilisables partout avec var(--nom) */
@@ -13,6 +29,8 @@
 	--accent: #c6f135;
 	--on-accent: #0e0f11;
 	--star: #f5c84c;
+	--vert: #2ecc71;
+	--rouge: #ff5a5a;
 }
 
 * {
@@ -52,7 +70,19 @@ h2,
 	color: var(--muted);
 }
 
-/* ---------- Navbar ---------- */
+.petit {
+	font-size: 12px;
+}
+
+.lien {
+	color: var(--accent);
+	font-weight: 700;
+}
+
+/* ============================================================
+   2. Navbar
+   ============================================================ */
+
 .navbar {
 	border-bottom: 1px solid var(--border);
 }
@@ -82,18 +112,34 @@ h2,
 	margin-left: auto;
 }
 
-.nav-links a,
-.langues a {
+.nav-links a {
 	color: var(--muted);
 }
 
 .nav-links a:hover,
-.nav-links a.active,
-.langues a.active {
+.nav-links a.active {
 	color: var(--text);
 }
 
-/* ---------- Boutons ---------- */
+/* Boutons FR / EN (formulaire traité dans bootstrap.php) */
+.langues button {
+	padding: 0;
+	background: none;
+	border: none;
+	color: var(--muted);
+	font: inherit;
+	cursor: pointer;
+}
+
+.langues button:hover,
+.langues button.active {
+	color: var(--text);
+}
+
+/* ============================================================
+   3. Boutons
+   ============================================================ */
+
 .btn {
 	display: inline-block;
 	padding: 10px 20px;
@@ -115,13 +161,22 @@ h2,
 	opacity: 0.85;
 }
 
-/* ---------- Mise en page ---------- */
+/* ============================================================
+   4. Mise en page et barre latérale
+   ============================================================ */
+
 .page {
 	display: flex;
 	gap: 40px;
 	max-width: 1400px;
 	margin: 0 auto;
 	padding: 40px 40px 64px;
+}
+
+/* Variante sans barre latérale : les blocs s'empilent verticalement */
+.page-colonne {
+	flex-direction: column;
+	gap: 28px;
 }
 
 .main {
@@ -131,7 +186,6 @@ h2,
 	gap: 36px;
 }
 
-/* ---------- Barre latérale ---------- */
 .sidebar {
 	width: 250px;
 	flex-shrink: 0;
@@ -149,8 +203,8 @@ h2,
 
 .label {
 	margin: 24px 0 10px;
-	font-size: 13px;
 	color: var(--muted);
+	font-size: 13px;
 	letter-spacing: 0.08em;
 }
 
@@ -167,7 +221,10 @@ h2,
 	color: var(--text);
 }
 
-/* ---------- Hero ---------- */
+/* ============================================================
+   5. Hero et affiche d'un match
+   ============================================================ */
+
 .hero {
 	display: flex;
 	align-items: center;
@@ -194,8 +251,8 @@ h2,
 	align-self: flex-start;
 	padding: 5px 12px;
 	background: rgba(198, 241, 53, 0.14);
-	color: var(--accent);
 	border-radius: 999px;
+	color: var(--accent);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -222,7 +279,7 @@ h2,
 	text-align: center;
 }
 
-/* ---------- Affiche d'un match (équipe – score – équipe) ---------- */
+/* Affiche : équipe – score – équipe */
 .affiche {
 	display: flex;
 	align-items: center;
@@ -250,12 +307,20 @@ h2,
 	font-weight: 500;
 }
 
-/* ---------- Matchs à l'affiche ---------- */
+/* ============================================================
+   6. Titres de section, onglets, cartes (accueil)
+   ============================================================ */
+
 .section-titre {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 20px;
+}
+
+.section-titre h1 {
+	font-size: 44px;
+	margin-bottom: 6px;
 }
 
 .section-titre h2 {
@@ -316,51 +381,10 @@ h2,
 	text-align: center;
 }
 
-/* ---------- Pied de page ---------- */
-.footer {
-	padding: 24px;
-	border-top: 1px solid var(--border);
-	color: var(--muted);
-	font-size: 13px;
-	text-align: center;
-}
+/* ============================================================
+   7. Connexion / inscription
+   ============================================================ */
 
-/* ---------- Mobile ---------- */
-@media (max-width: 900px) {
-	.navbar-inner,
-	.page {
-		flex-direction: column;
-		align-items: stretch;
-		padding: 16px;
-		gap: 20px;
-	}
-
-	.nav-right {
-		margin-left: 0;
-		flex-wrap: wrap;
-	}
-
-	.sidebar {
-		width: 100%;
-	}
-
-	.hero {
-		flex-direction: column;
-		padding: 24px;
-	}
-
-	.hero h1 {
-		font-size: 34px;
-	}
-
-	.section-titre {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 12px;
-	}
-}
-
-/* ---------- Connexion / inscription ---------- */
 .auth {
 	max-width: 420px;
 	margin: 64px auto;
@@ -380,9 +404,9 @@ h2,
 }
 
 .formulaire label {
+	margin-top: 10px;
 	color: var(--muted);
 	font-size: 13px;
-	margin-top: 10px;
 }
 
 .formulaire input {
@@ -407,6 +431,7 @@ h2,
 	cursor: pointer;
 }
 
+/* Messages d'erreur et de succès (formulaires) */
 .message {
 	margin-top: 20px;
 	padding: 12px 14px;
@@ -424,18 +449,11 @@ h2,
 	border: 1px solid rgba(198, 241, 53, 0.4);
 }
 
-.lien {
-	color: var(--accent);
-	font-weight: 700;
-}
+/* ============================================================
+   8. Page Matchs (matchs.php)
+   ============================================================ */
 
-/* ---------- Page Matchs ---------- */
-.section-titre h1 {
-	font-size: 44px;
-	margin-bottom: 6px;
-}
-
-/* Les 7 jours */
+/* Les 7 jours du calendrier */
 .jours {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
@@ -517,21 +535,420 @@ h2,
 }
 
 .ligne-match .score {
-	font-size: 24px;
 	padding: 4px 12px;
 	background: var(--surface2);
 	border-radius: 8px;
+	font-size: 24px;
 }
 
-.ligne-match .dom {
-	text-align: right;
-}
-
+.ligne-match .dom,
 .ligne-match .note {
 	text-align: right;
 }
 
+/* ============================================================
+   9. Page d'un match (match.php)
+   ============================================================ */
+
+/* ---------- En-tête : équipe – score – équipe ---------- */
+.hero-match {
+	flex-direction: column;
+	gap: 20px;
+	padding: 36px 44px;
+	text-align: center;
+	background: linear-gradient(
+		90deg,
+		rgba(46, 204, 113, 0.1),
+		var(--surface) 50%,
+		rgba(255, 90, 90, 0.1)
+	);
+}
+
+.hero-match .badge {
+	align-self: center;
+}
+
+.hero-match .affiche {
+	width: 100%;
+	max-width: 760px;
+	gap: 32px;
+}
+
+.hero-match .equipe {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 34px;
+	font-weight: 800;
+	text-transform: uppercase;
+	line-height: 1.1;
+}
+
+.hero-match .equipe:first-child {
+	text-align: right;
+}
+
+.hero-match .equipe:last-child {
+	text-align: left;
+}
+
+.hero-match .score-grand {
+	font-size: 88px;
+}
+
+/* ---------- Deux colonnes : contenu | notes et forme ---------- */
+.match-colonnes {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: 28px;
+	align-items: start;
+}
+
+.match-principal,
+.match-cote {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+/* ---------- Carte générique ---------- */
+.bloc {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 24px 26px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+}
+
+.bloc h2 {
+	font-size: 20px;
+}
+
+.bloc p {
+	line-height: 1.6;
+}
+
+/* Titre à gauche, boutons à droite */
+.bloc-entete {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* ---------- Boutons "Ma liste" et "Favori" ---------- */
+.actions-match {
+	display: flex;
+	gap: 10px;
+}
+
+.btn-action {
+	padding: 9px 16px;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	color: var(--text);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.btn-action:hover {
+	border-color: var(--muted);
+}
+
+.btn-action.active {
+	background: rgba(198, 241, 53, 0.08);
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+/* ---------- Formulaire d'avis ---------- */
+.form-avis {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.form-avis label {
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.form-avis select,
+.form-avis textarea {
+	padding: 12px 14px;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	color: var(--text);
+	font: inherit;
+}
+
+.form-avis select {
+	align-self: flex-start;
+	min-width: 140px;
+	cursor: pointer;
+}
+
+.form-avis textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+.form-avis select:focus,
+.form-avis textarea:focus {
+	outline: none;
+	border-color: var(--accent);
+}
+
+.form-avis button {
+	align-self: flex-end;
+	margin-top: 6px;
+	border: none;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* ---------- Avis de la communauté ---------- */
+.compteur {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 3px 10px;
+	background: var(--surface2);
+	border-radius: 999px;
+	font-family: "DM Sans", sans-serif;
+	font-size: 13px;
+	font-weight: 700;
+	vertical-align: middle;
+}
+
+.liste-avis {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.avis {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 20px 22px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+}
+
+.avis-entete {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	font-size: 13px;
+}
+
+.avis-auteur {
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.avis-auteur:hover {
+	color: var(--accent);
+}
+
+.avis p {
+	line-height: 1.6;
+}
+
+.avis-pied {
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+	font-size: 13px;
+}
+
+/* Bouton like : juste un cœur et un nombre */
+.btn-like {
+	padding: 0;
+	background: none;
+	border: none;
+	color: var(--muted);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.btn-like:hover,
+.btn-like.active {
+	color: #ff5a6e;
+}
+
+/* ---------- Note moyenne et répartition ---------- */
+.moyenne {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.moyenne strong {
+	font-family: "Barlow Condensed", sans-serif;
+	font-size: 72px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.repartition {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+/* Une ligne : note | barre | pourcentage */
+.repartition li {
+	display: grid;
+	grid-template-columns: 14px 1fr 40px;
+	align-items: center;
+	gap: 12px;
+	font-size: 12px;
+}
+
+.repartition li .muted {
+	text-align: right;
+}
+
+.barre {
+	height: 6px;
+	background: var(--surface2);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.barre div {
+	height: 100%;
+	background: var(--accent);
+	border-radius: 999px;
+}
+
+/* Couleurs comme sur la maquette : vert pour 5 et 4, jaune pour 3, gris en dessous */
+.repartition li:nth-child(3) .barre div {
+	background: var(--star);
+}
+
+.repartition li:nth-child(n + 4) .barre div {
+	background: var(--muted);
+}
+
+/* ---------- Forme des équipes ---------- */
+.formes {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.formes li {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+}
+
+.formes li strong {
+	white-space: nowrap;
+}
+
+.formes li .muted {
+	font-size: 12px;
+	text-align: right;
+}
+
+.pastilles {
+	display: flex;
+	gap: 6px;
+}
+
+.pastille {
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.forme-V {
+	background: var(--vert);
+	color: var(--on-accent);
+}
+
+.forme-N {
+	background: var(--surface2);
+	color: var(--muted);
+}
+
+.forme-D {
+	background: var(--rouge);
+	color: var(--on-accent);
+}
+
+/* ============================================================
+   10. Pied de page
+   ============================================================ */
+
+.footer {
+	padding: 24px;
+	border-top: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 13px;
+	text-align: center;
+}
+
+/* ============================================================
+   11. Mobile (écrans de moins de 900 px)
+   Tout est regroupé ici, et doit rester à la fin du fichier
+   pour passer par-dessus les règles ci-dessus.
+   ============================================================ */
+
 @media (max-width: 900px) {
+	/* Mise en page */
+	.navbar-inner,
+	.page {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+		padding: 16px;
+	}
+
+	.nav-right {
+		margin-left: 0;
+		flex-wrap: wrap;
+	}
+
+	.sidebar {
+		width: 100%;
+	}
+
+	/* Hero et titres */
+	.hero {
+		flex-direction: column;
+		padding: 24px;
+	}
+
+	.hero h1 {
+		font-size: 34px;
+	}
+
+	.section-titre {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	/* Page Matchs */
 	.jours {
 		gap: 4px;
 	}
@@ -544,19 +961,25 @@ h2,
 	.ligne-match .note {
 		text-align: center;
 	}
-}
 
-/* Boutons FR / EN : même look que les anciens liens */
-.langues button {
-	background: none;
-	border: none;
-	padding: 0;
-	font: inherit;
-	color: var(--muted);
-	cursor: pointer;
-}
+	/* Page d'un match */
+	.match-colonnes {
+		grid-template-columns: 1fr;
+	}
 
-.langues button.active,
-.langues button:hover {
-	color: var(--text);
+	.hero-match {
+		padding: 24px 16px;
+	}
+
+	.hero-match .affiche {
+		gap: 10px;
+	}
+
+	.hero-match .equipe {
+		font-size: 16px;
+	}
+
+	.hero-match .score-grand {
+		font-size: 44px;
+	}
 }

@@ -111,4 +111,23 @@ return [
     'communaute_intro'   => 'Community reviews are coming soon.',
     'moderation_intro'   => 'Area reserved for administrators.',
     'acces_refuse'       => 'Access denied.',
+
+    // --- match.php : lists, likes, rating breakdown, form ---
+    'match_ajouter_liste'  => 'My list',
+    'match_dans_liste'     => 'In my list',
+    'match_favori'         => 'Favourite',
+    'match_a_propos'       => 'About the match',
+    'match_tri_recents'    => 'Recent',
+    'match_tri_populaires' => 'Popular',
+    'match_aimer'          => 'Like',
+    'match_note_moyenne'   => 'Average rating',
+    'match_sur'            => 'from',    // "from 3 ratings"
+    'match_notes'          => 'ratings',
+    'match_pas_note'       => 'No ratings yet.',
+    'match_forme'          => 'Team form',
+    'match_forme_aucune'   => 'No matches played before this one.',
+    'match_forme_legende'  => 'Last 5 matches before this one, oldest to newest.',
+    'forme_V'              => 'W',       // win
+    'forme_N'              => 'D',       // draw
+    'forme_D'              => 'L',       // loss
 ];

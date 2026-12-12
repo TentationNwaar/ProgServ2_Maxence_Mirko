@@ -16,6 +16,9 @@ class FootballMatch {
         private ?float $moyenne,
         private int $nbAvis,
         private ?string $description = null,
+
+        private int $idEquipeDomicile = 0,
+        private int $idEquipeExterieur = 0,
     ) {
     }
 
@@ -40,6 +43,15 @@ class FootballMatch {
     }
     public function getDescription(): ?string {
         return $this->description;
+    }
+    public function getDateHeure(): string {
+        return $this->dateHeure;
+    }
+    public function getIdEquipeDomicile(): int {
+        return $this->idEquipeDomicile;
+    }
+    public function getIdEquipeExterieur(): int {
+        return $this->idEquipeExterieur;
     }
 
     public function estJoue(): bool {
