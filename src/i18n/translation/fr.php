@@ -131,4 +131,8 @@ return [
     'forme_V'              => 'V',       // victoire
     'forme_N'              => 'N',       // nul
     'forme_D'              => 'D',       // défaite
+    // --- e-mail de bienvenue ---
+    'mail_bienvenue_sujet' => 'Bienvenue sur Fulltimed',
+    'mail_bonjour'         => 'Bonjour',
+    'mail_bienvenue_texte' => 'Ton compte est créé. Tu peux maintenant noter les matchs et suivre la communauté.',
 ];
