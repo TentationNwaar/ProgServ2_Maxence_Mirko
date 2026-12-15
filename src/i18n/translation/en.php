@@ -130,4 +130,8 @@ return [
     'forme_V'              => 'W',       // win
     'forme_N'              => 'D',       // draw
     'forme_D'              => 'L',       // loss
+    // --- welcome e-mail ---
+    'mail_bienvenue_sujet' => 'Welcome to Fulltimed',
+    'mail_bonjour'         => 'Hello',
+    'mail_bienvenue_texte' => 'Your account has been created. You can now rate matches and follow the community.',
 ];

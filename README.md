@@ -496,3 +496,12 @@ support du cours, puis a proposé le code des pages `profil.php`,
 `communaute.php` et `moderation.php`, la méthode `getById` et les nouvelles
 traductions. Nous avons ajouté ce code nous-mêmes et l'avons testé. L'IA a
 ensuite relu les fichiers.
+
+### Envoi d'e-mails
+
+Le 15.12.2026, Maxence a demandé à Claude quoi ajouter pour l'envoi d'e-mails.
+L'IA a lu le support de cours et proposé la classe `Mailer`, la configuration
+`mail.ini`, la modification de l'autoloader et l'e-mail de bienvenue. Nous avons
+ajouté ce code nous-mêmes et l'avons testé avec Mailpit. L'IA a ensuite relu les
+fichiers et signalé que l'envoi était placé avant la vérification du compte déjà
+existant.

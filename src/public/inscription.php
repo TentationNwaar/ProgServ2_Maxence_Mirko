@@ -38,6 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
             $utilisateurManager->create($username, $email, $hash);
 
+            // E-mail de bienvenue. Si l'envoi échoue, le compte est quand même créé.
+            $mailer = new Mailer();
+            $texte = $t['mail_bonjour'] . ' ' . $username . ",\n\n" . $t['mail_bienvenue_texte'];
+            $mailer->envoyer($email, $username, $t['mail_bienvenue_sujet'], $texte);
+
             header('Location: connexion.php?inscrit=1');
             exit;
         }

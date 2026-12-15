@@ -6,7 +6,13 @@ session_start();
 // Charge automatiquement une classe la première fois qu'on l'utilise :
 // "new MatchManager()" va chercher src/classes/MatchManager.php
 spl_autoload_register(function ($classe) {
-    require __DIR__ . '/../classes/' . $classe . '.php';
+    // "PHPMailer\PHPMailer\PHPMailer" devient "PHPMailer/PHPMailer/PHPMailer"
+    $chemin = str_replace('\\', '/', $classe);
+    $fichier = __DIR__ . '/../classes/' . $chemin . '.php';
+
+    if (file_exists($fichier)) {
+        require $fichier;
+    }
 });
 
 // Raccourci pour sécuriser l'affichage

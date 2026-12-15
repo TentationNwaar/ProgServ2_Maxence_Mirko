@@ -1,0 +1,7 @@
+host = "mail.infomaniak.com"
+port = 465
+authentication = true
+username = "ADRESSE_EMAIL_INFOMANIAK"
+password = "A_REMPLIR_SUR_LE_SERVEUR"
+from_email = "ADRESSE_EMAIL_INFOMANIAK"
+from_name = "Fulltimed"
